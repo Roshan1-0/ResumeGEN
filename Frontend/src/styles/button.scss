@@ -1,0 +1,29 @@
+.button{
+    border:none;
+    outline: none;
+    padding-inline: 1.5rem;
+    padding-block: .55rem;
+    border-radius: 1rem;
+
+    transition: all 0.2s ease-in-out;
+
+
+&.primary-button{
+    background-color: #3c2530;
+    color:#c6b8b8;
+    cursor:pointer;
+    
+&:hover{
+    transform: scale(1.04);
+    background-color:#453039;
+}
+&:active{
+
+    background-color:#ac718c;
+    transform: scale(0.94);
+
+}
+
+}
+
+}

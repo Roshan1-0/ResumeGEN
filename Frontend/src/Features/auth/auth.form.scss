@@ -1,0 +1,175 @@
+@use "sass:color";
+
+$mauve-shadow: #734b5e;
+$pale-slate: #bcbdc0;
+$charcoal: #565857;
+$grey-olive: #8a8d91;
+$almond-silk: #f5d3c8;
+
+$dark-charcoal: #292829;
+$deep-mauve: rgb(55, 37, 46);
+$surface: #37252ec7;
+$surface-light: rgba(86, 88, 87, 0.42);
+$border-color: rgba(245, 211, 200, 0.14);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  
+}
+
+main {
+  width: 100%;
+  min-height: 100vh;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba($mauve-shadow, 0.5),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba($almond-silk, 0.16),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #21191d 0%,
+      $deep-mauve 45%,
+      $dark-charcoal 100%
+    );
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(25px);
+    z-index: 0;
+  }
+
+  &::before {
+    width: 30rem;
+    height: 30rem;
+    top: -12rem;
+    left: -10rem;
+    background: rgba($mauve-shadow, 0.35);
+    animation: moveBlobOne 12s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    width: 26rem;
+    height: 26rem;
+    right: -8rem;
+    bottom: -10rem;
+    background: rgba($almond-silk, 0.16);
+    animation: moveBlobTwo 14s ease-in-out infinite alternate;
+  }
+
+  .form-container {
+    width: min(100%, 28rem);
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+
+    border: 2px solid #453039;
+    border-radius: 1.8rem;
+    padding: 1.5rem;
+
+    background: rgba(89, 54, 68, 0.48);
+    backdrop-filter: blur(18px);
+
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+
+      .input-group {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        input {
+          width: 100%;
+          border: none;
+          outline: none;
+          padding: 0.8rem 1rem;
+          border-radius: 0.75rem;
+        }
+      }
+    }
+
+    a {
+      color: #b5aaaf;
+      text-decoration: none;
+    }
+  }
+}
+
+@keyframes moveBlobOne {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(4rem, 3rem, 0);
+  }
+}
+
+@keyframes moveBlobTwo {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-4rem, -3rem, 0);
+  }
+}
+
+@media (max-width: 520px) {
+  main {
+    padding: 1rem;
+    align-items: flex-start;
+
+    .form-container {
+      margin-top: 2rem;
+      padding: 1.2rem;
+      border-radius: 1.3rem;
+    }
+  }
+}
